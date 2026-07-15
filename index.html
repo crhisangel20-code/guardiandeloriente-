@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller Mecánico El Guardián del Oriente | Warnes - La Guardia</title>
+  <meta name="description" content="Taller mecánico de confianza. Reparamos motores, cajas y direcciones. Consultá las fallas de tu auto y coordinanos por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root{
+      --bg:#08090a;
+      --card:#111315;
+      --card-border:#22262b;
+      --navy:#0a1f33;
+      --navy-deep:#0d2b4a;
+      --red:#e63946;
+      --red-deep:#c72c38;
+      --orange-soft:#f39c12;
+      --orange-deep:#d35400;
+      --whats:#25d366;
+      --whats-deep:#1ebe5b;
+      --texto-principal:#ffffff;
+      --texto-secundario:#cbd5e1;
+      --texto-terciario:#94a3b8;
+      --acento-azul:#3b82f6;
+      --glow-azul:0 0 6px rgba(59,130,246,.45),0 0 16px rgba(59,130,246,.25);
+      --glow-naranja:0 0 6px rgba(243,156,18,.45),0 0 14px rgba(243,156,18,.25);
+      --glow-rojo:0 0 6px rgba(230,57,70,.55),0 0 14px rgba(230,57,70,.3);
+      --font-scale:1;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{font-size:calc(17px * var(--font-scale));}
+    body{
+      font-family:'Inter',Arial,sans-serif;
+      background:var(--bg);
+      color:var(--texto-secundario);
+      line-height:1.5;
+      padding-bottom:90px;
+    }
+    .container{max-width:960px;margin:auto;padding:20px;}
+
+    .hero{
+      background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);
+      color:var(--texto-principal);
+      padding:38px 20px 30px;
+      text-align:center;
+      border-radius:0 0 24px 24px;
+      border-bottom:2px solid var(--orange-soft);
+      box-shadow:0 6px 24px rgba(10,31,51,.35);
+    }
+    .hero h1{
+      font-family:'Poppins',sans-serif;
+      font-size:clamp(1.9rem,5vw,2.6rem);
+      font-weight:800;
+      margin-bottom:6px;
+      letter-spacing:-0.5px;
+      color:var(--texto-principal);
+    }
+    .hero .subtexto{color:var(--texto-terciario);font-size:1rem;margin-top:2px;}
+
+    /* ===== Auto armado en collage con los logos reales de las marcas ===== */
+    .car-logos-wrap{max-width:640px;margin:22px auto 0;}
+    .car-logos-wrap svg{max-width:420px;width:100%;height:auto;display:block;margin:0 auto;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));}
+    .car-logos-wrap .caption{
+      margin-top:10px;font-size:0.85rem;color:var(--texto-terciario);
+      font-style:italic;
+    }
+    /* cada logo dentro del auto va sobre una tarjetita blanca para que se lea bien */
+    .patch-bg{fill:#f4f1ea;}
+    .patch-border{fill:none;stroke:rgba(0,0,0,.25);stroke-width:1;}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--card-border);
+      border-radius:16px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.5);
+      padding:26px;
+      margin:22px 0;
+    }
+    h2{
+      font-family:'Poppins',sans-serif;
+      font-size:1.5rem;
+      font-weight:700;
+      margin-bottom:16px;
+      color:var(--texto-principal);
+    }
+    h2 .sub{display:block;font-family:'Inter';font-weight:500;font-size:0.95rem;color:var(--texto-terciario);margin-top:4px;}
+
+    .servicios{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;}
+    .servicio{
+      padding:22px 14px;border-radius:12px;text-align:center;font-weight:800;font-size:1.1rem;
+      color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s;
+    }
+    .servicio:hover{transform:translateY(-3px);}
+    .servicio-1{background:linear-gradient(135deg,#f39c12,#d35400);}
+    .servicio-2{background:linear-gradient(135deg,#3b82f6,#1e3a8a);}
+    .servicio-3{background:linear-gradient(135deg,#10b981,#047857);}
+    .servicio-4{background:linear-gradient(135deg,#ec4899,#9d174d);}
+
+    .brand-tabs {
+      display: flex;flex-wrap: wrap;gap: 4px;border-bottom: 2px solid var(--card-border);
+      margin-bottom: 22px;justify-content: center;
+    }
+    .brand-tab {
+      background: transparent;border: none;padding: 14px 12px 10px;cursor: pointer;
+      transition: all 0.2s;display: flex;flex-direction: column;align-items: center;gap: 10px;
+      min-width: 100px;position: relative;color: var(--texto-terciario);
+    }
+    .brand-tab::after {
+      content: '';position: absolute;bottom: -2px;left: 0;right: 0;height: 3px;
+      background: transparent;transition: background 0.2s;
+    }
+    .brand-tab:hover { color: var(--texto-principal); }
+    .brand-tab:hover::after { background: var(--orange-soft); }
+    .brand-tab .badge {
+      width: 90px;height: 90px;display: flex;align-items: center;justify-content: center;
+      background: #fff;border-radius: 16px;overflow: hidden;
+    }
+    .brand-tab .badge img { width: 100%;height: 100%;object-fit: contain; }
+    .brand-tab span.label { font-size: 0.95rem;font-weight: 600;white-space: nowrap;color: var(--texto-principal); }
+
+    .direccion-box{
+      background:#000;border:1px solid var(--card-border);border-radius:12px;
+      padding:18px;margin-bottom:14px;
+    }
+    .direccion-box p{color:var(--texto-secundario);font-size:1.05rem;}
+    .direccion-box strong{color:#fff;}
+    .btn-maps-exacto{
+      display:inline-flex;align-items:center;gap:10px;margin-top:12px;
+      background:var(--acento-azul);color:#fff;padding:12px 20px;border-radius:8px;
+      text-decoration:none;font-weight:800;font-size:1rem;
+      box-shadow:var(--glow-azul);
+    }
+    .btn-maps-exacto:hover{background:#2563eb;}
+
+    .contact-buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:20px;}
+    .btn{
+      flex:1;min-width:200px;padding:16px 20px;text-align:center;border-radius:10px;
+      text-decoration:none;font-weight:800;font-size:1.1rem;color:#fff;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    }
+    .btn-llamar{background:var(--red);border:1px solid var(--red);color:#fff;}
+    .btn-llamar:hover{background:var(--red-deep);border-color:var(--red-deep);box-shadow:var(--glow-rojo);}
+    .btn-whatsapp-general{background:var(--whats);}
+    .btn-whatsapp-general:hover{background:var(--whats-deep);}
+
+    iframe{width:100%;height:300px;border:0;border-radius:12px;margin-top:10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.9);}
+
+    footer{text-align:center;padding:24px;color:var(--texto-terciario);font-size:0.95rem;border-top:1px solid var(--card-border);margin-top:40px;}
+
+    .whatsapp-float{
+      position:fixed;bottom:20px;right:20px;background:var(--whats);color:#fff;
+      width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:2rem;text-decoration:none;z-index:999;
+      box-shadow:0 4px 16px rgba(0,0,0,0.5),0 0 20px rgba(37,211,102,.5);
+      animation:pulse 2.4s infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(37,211,102,.55);}
+      70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+      100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+    }
+    @media (prefers-reduced-motion:reduce){.whatsapp-float{animation:none;}}
+
+    .diagnostico-overlay{display:none;position:fixed;inset:0;z-index:2000;overflow-y:auto;color:#fff;}
+    .diagnostico-overlay.activo{display:block;}
+    .diagnostico-header{
+      position:sticky;top:0;padding:18px 20px 14px;display:flex;align-items:center;gap:16px;
+      background:rgba(0,0,0,.18);backdrop-filter:blur(4px);
+    }
+    .btn-volver{
+      background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:800;
+      font-size:1rem;padding:10px 18px;border-radius:10px;cursor:pointer;white-space:nowrap;
+    }
+    .btn-volver:hover{background:rgba(0,0,0,.55);}
+    .diagnostico-logo{width:56px;height:56px;background:#fff;border-radius:12px;object-fit:contain;padding:4px;}
+    .diagnostico-header h2{
+      font-family:'Poppins',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;margin:0;
+      text-shadow:0 2px 6px rgba(0,0,0,.3);
+    }
+    .diagnostico-body{max-width:640px;margin:0 auto;padding:10px 20px 60px;}
+    .diagnostico-body > p.intro{font-size:1.1rem;font-weight:600;margin-bottom:16px;color:rgba(255,255,255,.95);}
+
+    .fallas-lista { display:flex;flex-direction:column;gap:10px;margin:20px 0; }
+    .falla-check {
+      background:rgba(0,0,0,.28);border-left:4px solid #fff;border-radius:10px;padding:14px 16px;
+      display:flex;align-items:center;gap:12px;
+    }
+    .falla-check input[type="checkbox"]{transform:scale(1.5);accent-color:#fff;cursor:pointer;min-width:18px;}
+    .falla-check label{color:#fff;font-size:1.1rem;cursor:pointer;flex:1;user-select:none;font-weight:600;}
+
+    .telefono-cliente-wrap{
+      background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.3);border-radius:10px;
+      padding:16px 18px;margin:20px 0;
+    }
+    .telefono-cliente-wrap label{display:block;color:#fff;font-weight:700;font-size:1rem;margin-bottom:8px;}
+    .telefono-cliente-wrap .hint{display:block;color:rgba(255,255,255,.75);font-weight:400;font-size:0.85rem;margin-top:4px;}
+    #telefonoCliente{
+      width:100%;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.4);
+      background:rgba(0,0,0,.35);color:#fff;font-size:1.05rem;outline:none;
+    }
+    #telefonoCliente::placeholder{color:rgba(255,255,255,.6);}
+    #telefonoCliente:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3);}
+    #telefonoCliente.campo-error{border-color:var(--red);box-shadow:var(--glow-rojo);}
+
+    .btn-enviar-seleccion{
+      display:inline-flex;align-items:center;gap:10px;background:var(--whats);color:#fff;
+      padding:16px 28px;border-radius:10px;text-decoration:none;font-weight:800;font-size:1.1rem;
+      margin-top:6px;transition:background .2s;border:none;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);
+    }
+    .btn-enviar-seleccion:hover{background:var(--whats-deep);}
+
+    @media (max-width:600px){
+      .brand-tab { min-width: 85px; padding: 10px 6px 8px; }
+      .brand-tab .badge { width: 70px; height: 70px; }
+      .brand-tab span.label { font-size: 0.8rem; }
+      .btn-enviar-seleccion{width:100%;justify-content:center;}
+      .diagnostico-header h2{font-size:1.25rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>Taller Mecánico El Guardián del Oriente</h1>
+
+    <div class="car-logos-wrap">
+      <!-- La camioneta se arma sola en JS: silueta recortada (clipPath) + logos reales de "marcas" como parches -->
+      <svg id="carLogoSvg" viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="carClipLogo">
+            <!-- Silueta de camioneta pick-up: cabina alta a la izquierda + platón/caja bajo a la derecha -->
+            <path d="M18,150 C18,130 30,114 50,111 L68,111 L86,64 C94,48 112,38 134,38
+                     L196,38 C214,38 225,46 231,60 L246,90 L372,90
+                     C392,90 406,96 414,110 C419,118 420,127 420,140
+                     L420,150 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- Los parches (tarjetitas blancas + logo de cada marca) se inyectan aquí por JS -->
+        <g id="carPatches" clip-path="url(#carClipLogo)"></g>
+
+        <!-- Ventana de la cabina -->
+        <path d="M92,88 L108,64 C114,53 124,46 138,46 L138,88 Z" fill="rgba(230,225,210,.85)"/>
+        <path d="M146,46 L196,46 C207,46 214,51 219,61 L228,88 L146,88 Z" fill="rgba(230,225,210,.85)"/>
+        <line x1="143" y1="46" x2="143" y2="88" stroke="#1a1712" stroke-width="3"/>
+
+        <!-- Línea del platón / caja de carga -->
+        <line x1="246" y1="90" x2="246" y2="150" stroke="#1a1712" stroke-width="3"/>
+        <line x1="246" y1="112" x2="414" y2="112" stroke="#1a1712" stroke-width="2.5" opacity="0.85"/>
+
+        <!-- Contorno de la camioneta -->
+        <path d="M18,150 C18,130 30,114 50,111 L68,111 L86,64 C94,48 112,38 134,38
+                 L196,38 C214,38 225,46 231,60 L246,90 L372,90
+                 C392,90 406,96 414,110 C419,118 420,127 420,140
+                 L420,150 Z" fill="none" stroke="#1a1712" stroke-width="4"/>
+
+        <!-- Parachoques -->
+        <path d="M18,150 L14,150 C11,150 9,147 9,144 L9,135 C9,131 12,128 16,128 L20,128"
+              fill="none" stroke="#1a1712" stroke-width="4" stroke-linecap="round"/>
+        <path d="M420,150 L426,150 C429,150 431,147 431,144 L431,138 C431,134 428,131 424,131 L420,131"
+              fill="none" stroke="#1a1712" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Ruedas -->
+        <circle cx="102" cy="150" r="27" fill="#111"/>
+        <circle cx="102" cy="150" r="12" fill="#b8a86a"/>
+        <circle cx="102" cy="150" r="4.5" fill="#1a1712"/>
+        <circle cx="358" cy="150" r="27" fill="#111"/>
+        <circle cx="358" cy="150" r="12" fill="#b8a86a"/>
+        <circle cx="358" cy="150" r="4.5" fill="#1a1712"/>
+
+        <line x1="0" y1="178" x2="440" y2="178" stroke="rgba(0,0,0,.2)" stroke-width="2"/>
+      </svg>
+
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Consultorio de fallas por marca -->
+    <div class="card">
+      <h2>🔍 ¿Qué falla tiene tu auto?
+        <span class="sub">Presioná el logo de tu marca — se abre una hoja de diagnóstico para esa marca</span>
+      </h2>
+
+      <div class="brand-tabs" id="brandTabs"></div>
+
+      <div id="resultados" class="resultado">
+        <p><em>Presioná el logo de tu marca arriba para abrir su diagnóstico.</em></p>
+      </div>
+    </div>
+
+    <!-- Servicios -->
+    <div class="card">
+      <h2>🛠️ Nuestros Servicios</h2>
+      <div class="servicios">
+        <div class="servicio servicio-1">🔧 Mecánica general</div>
+        <div class="servicio servicio-2">⚙️ Reparamos y adaptamos motores</div>
+        <div class="servicio servicio-3">🔄 Reparación de caja mecánica</div>
+        <div class="servicio servicio-4">🛞 Reparación de direcciones hidráulicas</div>
+      </div>
+    </div>
+
+    <!-- Contacto y mapa -->
+    <div class="card" id="contacto">
+      <h2>📍 Visitános o llamános</h2>
+      <div class="direccion-box">
+        <p><strong>Dirección:</strong> Km 12, doble vía a La Guardia, Barrio Nueva Esperanza, Santa Cruz, Bolivia</p>
+        <a href="https://maps.app.goo.gl/3QfXza8gF1kzqs5AA" target="_blank" class="btn-maps-exacto">
+          <i class="fas fa-location-dot"></i> Ver ubicación exacta del taller en Google Maps
+        </a>
+      </div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d949.447263843621!2d-63.277461379763544!3d-17.848520959646432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sbo!4v1784084678540!5m2!1ses-419!2sbo" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="contact-buttons">
+        <a href="tel:+59171607412" class="btn btn-llamar"><i class="fas fa-phone"></i> Llamar ahora</a>
+        <a href="https://wa.me/59171607412?text=Hola%20El%20Guardi%C3%A1n%20del%20Oriente%2C%20quiero%20informaci%C3%B3n" target="_blank" class="btn btn-whatsapp-general"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="https://wa.me/59171607412?text=Hola%2C%20quiero%20consultar%20sobre%20mi%20auto" target="_blank" class="whatsapp-float" aria-label="Escribir por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <p>© 2026 Taller Mecánico El Guardián del Oriente. Todos los derechos reservados. | Consultá fallas sin costo.</p>
+  </footer>
+
+  <!-- ===== Hoja de diagnóstico a pantalla completa ===== -->
+  <div class="diagnostico-overlay" id="diagnosticoOverlay">
+    <div class="diagnostico-header">
+      <button class="btn-volver" onclick="cerrarDiagnostico()">← Volver</button>
+      <img class="diagnostico-logo" id="diagLogo" src="" alt="">
+      <h2 id="diagTitulo"></h2>
+    </div>
+    <div class="diagnostico-body" id="diagBody"></div>
+  </div>
+
+  <script>
+    // ========== CONFIGURACIÓN ==========
+    const whatsappNumero = "59171607412";
+
+    const marcas = [
+      { id: "Toyota", nombre: "Toyota", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Toyota-Toyota.jpg/960px-Toyota-Toyota.jpg", color1:"#0f3d3e", color2:"#0a2626" },
+      { id: "Nissan", nombre: "Nissan", imgUrl: "https://imagenes.autobild.es/files/image_990_auto/uploads/imagenes/2023/05/29/68cce8d3dc850.jpeg", color1:"#6b1e2b", color2:"#3f0f17" },
+      { id: "Suzuki", nombre: "Suzuki", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Suzuki_logo_2025_%28vertical%29.svg/960px-Suzuki_logo_2025_%28vertical%29.svg.png", color1:"#8a6d1f", color2:"#5c4913" },
+      { id: "Chevrolet", nombre: "Chevrolet", imgUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/b/bd/Chevrolet_%28logo%29.svg/1280px-Chevrolet_%28logo%29.svg.png", color1:"#1f4d38", color2:"#123024" },
+      { id: "Volkswagen", nombre: "Volkswagen", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Volkswagen_logo.png", color1:"#2e2a5c", color2:"#1a1836" },
+      { id: "Hyundai", nombre: "Hyundai", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg", color1:"#1e3a5f", color2:"#10233b" },
+      { id: "Kia", nombre: "Kia", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/4/47/KIA_logo2.svg", color1:"#7a2e42", color2:"#4a1a28" },
+      { id: "Mitsubishi", nombre: "Mitsubishi", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Mitsubishi_motors_new_logo.svg/960px-Mitsubishi_motors_new_logo.svg.png", color1:"#4b5320", color2:"#2e3313" },
+      { id: "Mazda", nombre: "Mazda", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Mazda_logo_2024_%28vertical%29.svg/250px-Mazda_logo_2024_%28vertical%29.svg.png", color1:"#7a3b12", color2:"#4a230a" },
+      { id: "Ford", nombre: "Ford", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ford_logo_flat.svg/330px-Ford_logo_flat.svg.png", color1:"#5c1a1a", color2:"#3a0f0f" },
+      { id: "Honda", nombre: "Honda", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Honda.svg/330px-Honda.svg.png", color1:"#1f4f4a", color2:"#123330" },
+      { id: "Jeep", nombre: "Jeep", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Jeep_wordmark.svg/960px-Jeep_wordmark.svg.png", color1:"#3c4a1e", color2:"#232b11" },
+      { id: "Subaru", nombre: "Subaru", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Subaru_logo_%28transparent%29.svg/330px-Subaru_logo_%28transparent%29.svg.png", color1:"#2c4a63", color2:"#1a2d3d" },
+      { id: "Changan", nombre: "Changan", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Changan_icon.svg/960px-Changan_icon.svg.png", color1:"#5a2a5c", color2:"#351937" },
+      { id: "Chery", nombre: "Chery", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Chery_logo.svg/1280px-Chery_logo.svg.png", color1:"#8a5a12", color2:"#573904" },
+      { id: "JAC", nombre: "JAC", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Jac-motors.png/960px-Jac-motors.png", color1:"#33305c", color2:"#1f1c3d" },
+      { id: "Renault", nombre: "Renault", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Renault_logo.jpg", color1:"#1f5c45", color2:"#123326" },
+      { id: "Fiat", nombre: "Fiat", imgUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/FiatLogo.JPG/960px-FiatLogo.JPG", color1:"#6b2438", color2:"#401522" },
+      { id: "Peugeot", nombre: "Peugeot", imgUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Peugeot_2021_Logo.svg/330px-Peugeot_2021_Logo.svg.png", color1:"#1c3a5e", color2:"#10233a" }
+    ];
+
+    const categoriasFallas = [
+      "Falla de dirección","Falla de motor","Falla caja mecánica","Falla caja automática",
+      "Falla dirección de cremallera","Falla dirección mecánica","Falla de dirección asistida",
+      "Falla de sistema de embrague","Falla de los sistemas de freno","Falla parte eléctrica"
+    ];
+
+    // ========== AUTO ARMADO CON LOS LOGOS (usa las mismas marcas/imgUrl de arriba) ==========
+    // Genera una grilla de "parches" (tarjetita blanca + logo) que llenan la silueta del auto,
+    // reciclando las marcas de la lista en orden hasta cubrir todo el cuerpo.
+    function pintarAutoDeLogos(){
+      const g = document.getElementById('carPatches');
+      const cols = 10, rows = 4;
+      const cellW = 44, cellH = 28;
+      const startY = 38;
+      let i = 0;
+      let svgHtml = `<rect x="0" y="0" width="440" height="${startY + rows*cellH}" fill="#1a1712"/>`;
+      for(let r = 0; r < rows; r++){
+        for(let c = 0; c < cols; c++){
+          const x = c * cellW;
+          const y = startY + r * cellH;
+          const marca = marcas[i % marcas.length];
+          i++;
+          svgHtml += `
+            <g>
+              <rect class="patch-bg" x="${x+1}" y="${y+1}" width="${cellW-2}" height="${cellH-2}" rx="3"/>
+              <rect class="patch-border" x="${x+1}" y="${y+1}" width="${cellW-2}" height="${cellH-2}" rx="3"/>
+              <clipPath id="cellClip_${r}_${c}">
+                <rect x="${x+3}" y="${y+3}" width="${cellW-6}" height="${cellH-6}" rx="2"/>
+              </clipPath>
+              <image href="${marca.imgUrl}" x="${x+3}" y="${y+3}" width="${cellW-6}" height="${cellH-6}"
+                     preserveAspectRatio="xMidYMid meet" clip-path="url(#cellClip_${r}_${c})"/>
+            </g>`;
+        }
+      }
+      g.innerHTML = svgHtml;
+    }
+
+    // ========== PESTAÑAS DE MARCA ==========
+    let marcaActual = null;
+    const brandTabs = document.getElementById('brandTabs');
+
+    function pintarPestanasMarca(){
+      brandTabs.innerHTML = "";
+      marcas.forEach(m => {
+        const tab = document.createElement('div');
+        tab.className = 'brand-tab';
+        tab.setAttribute('data-brand', m.id);
+        tab.innerHTML = `<div class="badge"><img src="${m.imgUrl}" alt="${m.nombre}" loading="lazy"></div><span class="label">${m.nombre}</span>`;
+        tab.addEventListener('click', () => abrirDiagnostico(m.id));
+        brandTabs.appendChild(tab);
+      });
+    }
+
+    // ========== HOJA DE DIAGNÓSTICO ==========
+    const overlay = document.getElementById('diagnosticoOverlay');
+    const diagLogo = document.getElementById('diagLogo');
+    const diagTitulo = document.getElementById('diagTitulo');
+    const diagBody = document.getElementById('diagBody');
+
+    function abrirDiagnostico(brandId){
+      const m = marcas.find(x => x.id === brandId);
+      if(!m) return;
+      marcaActual = m.id;
+
+      overlay.style.background = `linear-gradient(160deg, ${m.color1} 0%, ${m.color2} 100%)`;
+      diagLogo.src = m.imgUrl;
+      diagLogo.alt = m.nombre;
+      diagTitulo.textContent = `Diagnóstico ${m.nombre}`;
+
+      let html = `<p class="intro">Marcá las fallas que notás en tu ${m.nombre} y enviánoslas por WhatsApp:</p>`;
+      html += '<div class="fallas-lista">';
+      categoriasFallas.forEach(cat => {
+        const id = cat.replace(/\s+/g, '_');
+        html += `
+          <div class="falla-check">
+            <input type="checkbox" id="cat_${id}" value="${cat}">
+            <label for="cat_${id}">${cat}</label>
+          </div>`;
+      });
+      html += '</div>';
+
+      html += `
+        <div class="telefono-cliente-wrap">
+          <label for="telefonoCliente">📱 Tu número de WhatsApp
+            <span class="hint">Lo necesitamos para contactarte.</span>
+          </label>
+          <input type="tel" id="telefonoCliente" placeholder="Ej: 71234567">
+        </div>`;
+
+      html += `
+        <div style="text-align:center;">
+          <button class="btn-enviar-seleccion" onclick="enviarCategorias()">
+            <i class="fab fa-whatsapp"></i> Enviar fallas seleccionadas por WhatsApp
+          </button>
+        </div>`;
+
+      diagBody.innerHTML = html;
+      overlay.classList.add('activo');
+      document.body.style.overflow = 'hidden';
+      window.scrollTo(0,0);
+    }
+
+    function cerrarDiagnostico(){
+      overlay.classList.remove('activo');
+      document.body.style.overflow = '';
+    }
+
+    function enviarCategorias(){
+      const checkboxes = document.querySelectorAll('.falla-check input[type="checkbox"]:checked');
+      if (checkboxes.length === 0) {
+        alert("Seleccioná al menos una categoría de falla.");
+        return;
+      }
+      const telInput = document.getElementById('telefonoCliente');
+      const telefono = telInput.value.trim();
+      if (telefono.replace(/[^\d]/g,'').length < 7) {
+        telInput.classList.add('campo-error');
+        alert("Por favor, ingresá un número de WhatsApp válido.");
+        return;
+      }
+      telInput.classList.remove('campo-error');
+
+      const fallasSeleccionadas = Array.from(checkboxes).map(cb => cb.value);
+      let texto = `Hola El Guardián del Oriente, tengo un ${marcaActual} y presento las siguientes fallas:\n`;
+      fallasSeleccionadas.forEach(f => texto += `- ${f}\n`);
+      texto += `\nMi número de WhatsApp: ${telefono}`;
+      texto += `\n\n¿Puedo llevarlo al taller o coordinar una visita?`;
+
+      const url = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+
+    // ========== INICIO ==========
+    pintarAutoDeLogos();
+    pintarPestanasMarca();
+  </script>
+</body>
+</html>
